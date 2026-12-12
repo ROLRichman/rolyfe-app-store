@@ -1,0 +1,26 @@
+name: Marketplace browser smoke and screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, catalog.js, vendor/**, tests/**, .github/workflows/marketplace-check.yml]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 jsqr@1.4.0 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/store-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storefront-review-screenshots
+          path: review-artifacts/
+          if-no-files-found: ignore
