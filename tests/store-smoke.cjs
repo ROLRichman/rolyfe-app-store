@@ -23,8 +23,8 @@ const server=http.createServer((req,res)=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  await page.locator('#catalog article').first().waitFor();
- assert.equal(await page.locator('#catalog article').count(),13);
- assert.equal(await page.locator('#catalog article a.primary').count(),12);
+ assert.equal(await page.locator('#catalog article').count(),await page.evaluate(()=>A.length));
+ assert.equal(await page.locator('#catalog article a.primary').count(),await page.evaluate(()=>A.filter(a=>a.url).length));
  await page.screenshot({path:'review-artifacts/store-desktop.png'});
  await page.locator('#settings').click();
  assert.equal(await page.locator('#theme option').count(),18);
@@ -46,6 +46,10 @@ const server=http.createServer((req,res)=>{
  await page.screenshot({path:'review-artifacts/store-qr.png'});
  await page.locator('#detail form button').click();
  await page.locator('#search').fill('');
+ await page.locator('#floatAtlas').click();
+ await page.locator('#atlasGuides button').filter({hasText:'Funding & credit'}).click();
+ assert.ok((await page.locator('#atlasHelp').textContent()).includes('APR'));
+ await page.locator('#atlas form button').click();
  await page.setViewportSize({width:360,height:800});
  await page.screenshot({path:'review-artifacts/store-mobile.png'});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile overflow');
