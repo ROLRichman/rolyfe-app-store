@@ -1,7 +1,7 @@
 /* Public marketplace registry. Add independently approved applications here. No private URLs, credentials or unverified downloads. */
 const media="https://raw.githubusercontent.com/ROLRichman/rolyfe-media-and-docs/main/";
 const A=[
-{id:"root",name:"Root Of Lyfe LLC",cat:2,icon:"RL",desc:"Company website and business financing resources.",url:"https://www.rootoflyfe.com/",status:"Owner-listed · Live check pending",type:"Business resource"},
+{id:"root",name:"Root Of Lyfe LLC",cat:2,icon:"RL",desc:"Company website temporarily unavailable. See Funding & Execution Hub in this directory for financing resources.",status:"Yellow · Company destination disabled pending verified replacement",type:"Business resource"},
 {id:"bln",name:"Business & Real Estate Funding Portal",cat:2,icon:"$",desc:"Visit the existing borrower funding portal. Eligibility and lender terms apply.",url:"https://rootoflyfe.blnsoftware.com/",status:"Owner-listed · Live check pending",type:"Business resource"},
 {id:"emg",name:"Entertainment Media Gateway",cat:5,icon:"EMG",desc:"Explore entertainment, educational activities and media tools.",url:"https://rolrichman.github.io/rolyfe-emg/",status:"Pages deployed · Functionality not tested",type:"Web destination",art:media+"emg-family.png"},
 {id:"literary",name:"RO’Lyfe Literary Universe",cat:4,icon:"LU",desc:"Visit the existing literary experience. Marketplace sales and edition downloads are not enabled.",url:"https://rolrichman.github.io/rolyfe-literary-universe/",status:"Pages deployed · Edition approval pending",type:"Web destination",art:media+"front-cover.svg"},
