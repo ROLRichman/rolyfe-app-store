@@ -40,8 +40,14 @@ const server=http.createServer((req,res)=>{
  await page.locator('#detail summary').filter({hasText:'QR code'}).click();
  const qr=page.locator('#detail .qrimage');
  await qr.locator('canvas').waitFor({state:'attached'});
- const data=PNG.sync.read(await qr.screenshot());
- const decoded=jsQR(new Uint8ClampedArray(data.data),data.width,data.height);
+ // Decode the displayed QR after layout settles; retain the exact payload assertion.
+ let decoded;
+ for(let attempt=0;attempt<12&&!decoded;attempt++){
+  const data=PNG.sync.read(await qr.screenshot({animations:'disabled',scale:'css'}));
+  decoded=jsQR(new Uint8ClampedArray(data.data),data.width,data.height);
+  if(!decoded) await page.waitForTimeout(150);
+ }
+
  assert.equal(decoded?.data,'https://systeme.io/?sa=sa024361003597d08c1ddbe15791a7b8208556a789');
  await page.screenshot({path:'review-artifacts/store-qr.png'});
  await page.locator('#detail form button').click();
