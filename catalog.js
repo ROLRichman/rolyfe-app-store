@@ -3,8 +3,8 @@ const media="https://raw.githubusercontent.com/ROLRichman/rolyfe-media-and-docs/
 const A=[
 {id:"root",name:"Root Of Lyfe LLC",cat:2,icon:"RL",desc:"Company website temporarily unavailable. See Funding & Execution Hub in this directory for financing resources.",status:"Yellow · Company destination disabled pending verified replacement",type:"Business resource"},
 {id:"bln",name:"Business & Real Estate Funding Portal",cat:2,icon:"$",desc:"Visit the existing borrower funding portal. Eligibility and lender terms apply.",url:"https://rootoflyfe.blnsoftware.com/",status:"Owner-listed · Live check pending",type:"Business resource"},
-{id:"emg",name:"Entertainment Media Gateway",cat:5,icon:"EMG",desc:"Explore entertainment, educational activities and media tools.",url:"https://rolrichman.github.io/rolyfe-emg/",status:"Pages deployed · Functionality not tested",type:"Web destination",art:media+"emg-family.png"},
-{id:"literary",name:"RO’Lyfe Literary Universe",cat:4,icon:"LU",desc:"Visit the existing literary experience. Marketplace sales and edition downloads are not enabled.",url:"https://rolrichman.github.io/rolyfe-literary-universe/",status:"Pages deployed · Edition approval pending",type:"Web destination",art:media+"front-cover.svg"},
+{id:"emg",name:"Entertainment Media Gateway",cat:5,icon:"EMG",desc:"Explore entertainment, educational activities and media tools.",url:"https://rolrichman.github.io/rolyfe-emg/",status:"Pages deployed · Functionality not tested",type:"Web destination",art:media+"theme-robotics-lab.webp"},
+{id:"literary",name:"RO’Lyfe Literary Universe",cat:4,icon:"LU",desc:"Visit the existing literary experience. Marketplace sales and edition downloads are not enabled.",url:"https://rolrichman.github.io/rolyfe-literary-universe/",status:"Pages deployed · Edition approval pending",type:"Web destination"},
 {id:"systeme",name:"Systeme.io",cat:9,icon:"S",desc:"Third-party platform for funnels, email marketing and digital business tools.",url:"https://systeme.io/?sa=sa024361003597d08c1ddbe15791a7b8208556a789",status:"Approved referral link · Live check pending",type:"Affiliate",art:media+"ROlyfe-Systemeio-Facebook.jpg"},
 {id:"trade",name:"Trading Calculator Pro",cat:0,icon:"↗",desc:"Trading calculation and planning modules.",url:"https://rolrichman.github.io/ROlyfe-Trading-Calculator-Pro/",status:"Pages deployed · Functionality not tested",type:"Web destination"},
 {id:"auction",name:"Auction Capital Machine",cat:1,icon:"AC",desc:"Real estate auction research and capital planning.",url:"https://rolrichman.github.io/ro-lyfe-auction-capital-machine/",status:"Pages deployed · Functionality not tested",type:"Web destination"},
@@ -30,7 +30,7 @@ A.push(...[
     ],
     "status": "Pages deployed · Live functions not independently tested",
     "type": "Web destination",
-    "art": "https://raw.githubusercontent.com/ROLRichman/rolyfe-media-and-docs/main/emg-family.png"
+    "art": "https://raw.githubusercontent.com/ROLRichman/rolyfe-media-and-docs/main/theme-robotics-lab.webp"
   },
   {
     "id": "stock-academy",
